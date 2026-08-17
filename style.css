@@ -1,0 +1,224 @@
+/* ==========================================================================
+   Inventech — Dark SaaS theme (global)
+   ========================================================================== */
+
+:root{
+  --bg: #0a0e14;
+  --bg-glow: radial-gradient(1200px 600px at 50% -10%, rgba(45,212,191,0.12), transparent 60%);
+  --panel: #131a24;
+  --panel-2: #141b26;
+  --panel-input: #1c2530;
+  --border: #232d3b;
+  --border-soft: #1b2430;
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --text-faint: #64748b;
+  --accent: #2dd4bf;
+  --accent-2: #0d9488;
+  --accent-soft: rgba(45,212,191,0.12);
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --shadow: 0 10px 30px rgba(0,0,0,0.45);
+  --sidebar-w: 240px;
+}
+
+*{ box-sizing: border-box; }
+
+html, body{
+  margin: 0;
+  padding: 0;
+  background: var(--bg-glow), var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+a{ color: var(--accent); }
+
+/* Layout shell: sidebar + content -------------------------------------- */
+.content{
+  margin-left: var(--sidebar-w);
+  padding: 32px;
+  min-height: 100vh;
+}
+
+@media (max-width: 900px){
+  .content{ margin-left: 0; padding: 20px; }
+}
+
+.sidebar{
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--panel);
+  border-right: 1px solid var(--border-soft);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 100;
+}
+
+.sidebar .brand{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px 22px 8px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.sidebar .brand .logo-mark{
+  width: 34px; height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  display: flex; align-items: center; justify-content: center;
+  color: #08131a; font-weight: 700; font-size: 14px;
+}
+
+.sidebar .brand .name{ font-weight: 600; font-size: 16px; color: var(--text); }
+.sidebar .brand .name span{ color: var(--accent); }
+
+.sidebar nav{ display: flex; flex-direction: column; gap: 2px; }
+
+.sidebar a.nav-link{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all .15s ease;
+}
+
+.sidebar a.nav-link .ic{ font-size: 16px; width: 20px; text-align: center; }
+
+.sidebar a.nav-link:hover{
+  background: var(--panel-input);
+  color: var(--text);
+}
+
+.sidebar a.nav-link.active{
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.sidebar .sidebar-footer{
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.sidebar .user-chip{
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px; border-radius: 10px;
+  color: var(--text-dim); font-size: 13px;
+}
+.sidebar .user-chip .avatar{
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--panel-input); color: var(--text);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600; font-size: 12px; border: 1px solid var(--border);
+}
+
+/* Headings ---------------------------------------------------------------*/
+h1, h2, h3, h4{ color: var(--text); font-weight: 600; }
+p{ color: var(--text-dim); }
+
+/* Buttons ------------------------------------------------------------- */
+button, .btn-primary, .btn-secondary, .add-product-btn, .add-user-btn,
+.submit-btn, .export-btn, .create-request-btn{
+  font-family: inherit;
+}
+
+.btn-primary, .add-product-btn, .add-user-btn, .submit-btn, .create-request-btn{
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%) !important;
+  color: #06201c !important;
+  border: none !important;
+  font-weight: 600;
+  border-radius: 10px !important;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn-primary:hover, .add-product-btn:hover, .add-user-btn:hover, .submit-btn:hover, .create-request-btn:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(45,212,191,0.25);
+}
+
+.btn-secondary{
+  background: var(--panel-input) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+}
+.btn-secondary:hover{ background: #232d3b !important; }
+
+/* Cards / panels ------------------------------------------------------- */
+.stat-card, .chart-card, .product-card, .category-card,
+.reset-card, .delete-container, .add-category-card,
+.table-container, .users-table-container, .products-section{
+  background: var(--panel-2) !important;
+  border: 1px solid var(--border-soft) !important;
+  box-shadow: var(--shadow) !important;
+  border-radius: var(--radius-lg) !important;
+}
+
+/* Forms ------------------------------------------------------------- */
+input[type="text"], input[type="password"], input[type="number"],
+input[type="email"], input[type="search"], input[type="file"],
+select, textarea{
+  background: var(--panel-input) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  border-radius: 10px !important;
+}
+
+input::placeholder, textarea::placeholder{ color: var(--text-faint); }
+
+input:focus, select:focus, textarea:focus{
+  outline: none !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-soft) !important;
+}
+
+label{ color: var(--text-dim); }
+
+/* Tables ------------------------------------------------------------- */
+table{ width: 100%; border-collapse: collapse; color: var(--text); }
+th{
+  text-align: left;
+  color: var(--text-faint);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-soft);
+}
+td{
+  padding: 14px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-dim);
+}
+tr:hover td{ background: rgba(255,255,255,0.02); }
+
+/* Badges / status ------------------------------------------------------ */
+.badge-instock, .stock-badge.badge-instock, .role-admin{
+  background: rgba(16,185,129,0.12) !important; color: #34d399 !important;
+}
+.badge-lowstock, .stock-badge.badge-lowstock{
+  background: rgba(245,158,11,0.12) !important; color: #fbbf24 !important;
+}
+.badge-outstock, .stock-badge.badge-outstock{
+  background: rgba(239,68,68,0.12) !important; color: #f87171 !important;
+}
+
+/* Scrollbar (webkit) ---------------------------------------------------- */
+::-webkit-scrollbar{ width: 10px; height: 10px; }
+::-webkit-scrollbar-track{ background: var(--bg); }
+::-webkit-scrollbar-thumb{ background: #232d3b; border-radius: 10px; }
